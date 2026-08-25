@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Observability Platform</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: left;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Universal ML Observability Platform</h2>
+    
+    <div style="text-align: center; margin-bottom: 40px;">
+        <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+            Monitor model degradation, data drift, and anomalies for any AI architecture in real-time.
+        </p>
+    </div>
+
+    <div class="form-card" style="text-align: center;">
+        <h3 style="color: var(--accent);">Developer SDK & Integration</h3>
+        <p>Your "Default Project" API Key has been auto-generated.</p>
+        
+        <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; border: 1px solid var(--success); display: inline-block; margin-bottom: 20px;">
+            <strong style="color: var(--success); font-family: monospace; font-size: 1.2rem;">API_KEY: default-api-key</strong>
+        </div>
+
+        <p>To integrate this platform into your Machine Learning codebase, install the SDK and route predictions like this:</p>
+
+        <div class="code-block">
+from sdk.ml_monitor import MLMonitorClient
+
+<span style="color: #94a3b8;"># 1. Initialize the client</span>
+monitor = MLMonitorClient(api_key="default-api-key")
+
+<span style="color: #94a3b8;"># 2. Log exactly what your model does</span>
+monitor.log_prediction(
+    prediction="fraud",
+    confidence=0.94,
+    features={
+        "transaction_amount": 250.00,
+        "user_age": 32,
+        "country": "US"
+    },
+    execution_time_ms=105.4
+)
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="/dashboard"><button type="button" style="font-size: 1.1rem; padding: 14px 28px;">Go to Observability Dashboard &rarr;</button></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Remove local main.js execution as no file uploads are required
+</script>
+
+</body>
+</html>

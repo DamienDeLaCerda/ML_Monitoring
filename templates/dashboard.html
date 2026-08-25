@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Model Monitoring Dashboard</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <p id="uiTotal">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>Correct (Labeled)</h3>
+            <p id="uiCorrect" style="background: linear-gradient(135deg, #34d399 0%, #10b981 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>Wrong (Labeled)</h3>
+            <p id="uiWrong" style="background: linear-gradient(135deg, #f87171 0%, #ef4444 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Loading...</p>
+        </div>
+        <div class="card">
+            <h3>Overall Accuracy</h3>
+            <p id="uiAccuracy">Loading...</p>
+        </div>
+    </div>
+    
+    <div class="suggestion filter-blur">
+        <h3 id="uiSuggestion">System Status: Live Monitoring</h3>
+    </div>
+
+    <!-- Concept Drift Alert Card -->
+    <div id="conceptDriftAlert" style="display: none; margin-top: 30px; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid var(--danger); background: rgba(239, 68, 68, 0.1);">
+        <h3 style="color: var(--danger); margin-bottom: 10px;">⚠️ Concept Drift Detected</h3>
+        <p id="conceptDriftMsg" style="color: var(--text-main); margin: 0;"></p>
+    </div>
+
+    <div class="pie-chart-wrap">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <div class="form-card">
+        <h3>Accuracy Trend (All Predictions)</h3>
+        <p id="trendInfo" class="helper-text"></p>
+        <canvas id="accuracyTrendChart"></canvas>
+    </div>
+
+    <div class="form-card">
+        <h3>Confusion Matrix</h3>
+        <table id="confusionMatrixTable" class="cm-table">
+            <thead>
+                <tr>
+                    <th>Actual \\ Predicted</th>
+                    <th>garbage</th>
+                    <th>pothole</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>garbage</td>
+                    <td id="cm-tp">0</td>
+                    <td id="cm-fn">0</td>
+                </tr>
+                <tr>
+                    <td>pothole</td>
+                    <td id="cm-fp">0</td>
+                    <td id="cm-tn">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-card">
+        <h3>Distribution Drift Check</h3>
+        <p id="driftMessage" style="text-align: center;">Checking drift...</p>
+    </div>
+
+    <div class="form-card">
+        <h3>Class Distribution</h3>
+        <div style="position: relative; height: 250px; width: 100%;">
+            <canvas id="classChart"></canvas>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h3>Model Calibration (Reliability)</h3>
+        <p class="helper-text">Expected Accuracy per Confidence Bin</p>
+        <div style="position: relative; height: 250px; width: 100%;">
+            <canvas id="calibrationChart"></canvas>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h3>Prediction Latency Trend</h3>
+        <div style="position: relative; height: 250px; width: 100%;">
+            <canvas id="latencyChart"></canvas>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h3>Top Prediction Errors (Misclassifications)</h3>
+        <div style="display: flex; justify-content: space-around; padding: 20px; align-items: center;">
+            <div style="text-align: center; flex: 1;">
+                <h4 style="color: var(--warning); margin: 0; font-size: 0.9rem;" id="err1Name">Error 1</h4>
+                <p id="err1Count" style="font-size: 2.5rem; font-weight: bold; margin: 10px 0;">0</p>
+            </div>
+            <div style="text-align: center; flex: 1; border-left: 1px solid var(--border);">
+                <h4 style="color: var(--danger); margin: 0; font-size: 0.9rem;" id="err2Name">Error 2</h4>
+                <p id="err2Count" style="font-size: 2.5rem; font-weight: bold; margin: 10px 0;">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h3>Feature Drift Analysis (Dynamically Sourced)</h3>
+        <div id="featureDriftInfo" style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; padding: 10px;">
+            <span style="color: var(--text-muted);">Waiting for prediction data...</span>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <h3>Outlier Analysis</h3>
+        <p style="text-align: center;">Total Outliers: <strong id="outlierCount" style="color: var(--warning);">0</strong></p>
+        <p id="outlierInfo" class="helper-text"></p>
+        <div style="overflow-x:auto;">
+            <table id="outliersTable" class="cm-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Prediction</th>
+                        <th>Actual</th>
+                        <th>Confidence</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="outliersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="form-card" style="text-align: center;">
+        <h3>Data Science Deep Report</h3>
+        <p class="helper-text">Export a highly detailed statistical JSON report of this model's performance for offline analysis.</p>
+        <div style="margin-top: 20px;">
+            <a class="action-link secondary" href="/api/report/download?project_id=1">📥 Download JSON Deep Report</a>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="/">← API Hub</a>
+    </div>
+
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+
+<script>
+    // Project 1 is hardcoded default project for single-dashboard demo.
+    initDashboard();
+</script>
+
+</body>
+</html>

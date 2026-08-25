@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Operations</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Retrain Dataset Control</h2>
+
+    <div class="form-card" style="text-align: center;">
+        <p style="font-size: 1.2rem;">Total Candidates: <strong id="candidateCount" style="color: var(--warning); font-size: 1.4rem;">0</strong></p>
+        <p class="helper-text">These are low-confidence, wrong, or uncertain predictions collected for model retraining.</p>
+        <p id="syncInfo" class="helper-text" style="color: var(--success);"></p>
+        <div style="margin-top: 20px;">
+            <a class="action-link" href="/retrain-candidates/download-all">Download All (ZIP)</a>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div style="overflow-x:auto;">
+            <table class="cm-table">
+                <thead>
+                    <tr>
+                        <th>Captured At (UTC)</th>
+                        <th>Prediction</th>
+                        <th>Actual</th>
+                        <th>Confidence</th>
+                        <th>Reasons</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody id="candidatesBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="/dashboard">← Back to Dashboard</a>
+    </div>
+</div>
+
+<script src="/static/js/retrain_candidates.js"></script>
+
+</body>
+</html>
