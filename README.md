@@ -20,12 +20,16 @@ Flask-based ML observability service for collecting prediction telemetry, tracki
 - Exports a deep report JSON (`/api/report/download`)
 - Includes a small Python SDK (`sdk/ml_monitor.py`) and load simulator (`sdk/test_integration.py`)
 
+
+
 ## Tech Stack
 
 - Python 3
 - Flask
 - SQLite
 - Chart.js (frontend chart rendering)
+
+
 
 ## Project Structure
 
@@ -49,6 +53,8 @@ ml-monitoring-system/
 `- requirements.txt
 ```
 
+
+
 ## Setup
 
 1. Create and activate a virtual environment.
@@ -71,7 +77,11 @@ On startup, `init_db()` creates a default project if none exists:
 - Name: `Default Project`
 - API Key: `default-api-key`
 
+
+
 ## Telemetry API
+
+
 
 ### POST `/api/v1/telemetry`
 
@@ -107,6 +117,8 @@ Validation behavior:
 - Missing `api_key` or `prediction` returns HTTP `400`
 - Invalid API key returns HTTP `401`
 
+
+
 ## Dashboard and Metrics Endpoints
 
 - `GET /` - landing page
@@ -124,6 +136,8 @@ Validation behavior:
 - `GET /metrics/model-calibration?project_id=1`
 - `GET /metrics/fp-fn-trends?project_id=1`
 - `GET /api/report/download?project_id=1` - downloadable deep JSON report
+
+
 
 ## SDK Usage
 
@@ -146,6 +160,8 @@ Run simulator:
 python sdk\test_integration.py
 ```
 
+
+
 ## Data Model (Current Runtime Schema)
 
 `database/db.py` creates:
@@ -158,6 +174,8 @@ Derived fields:
 - `is_correct`: set when `actual` is provided
 - `is_outlier`: `1` when confidence `< 0.3` or `> 0.95`
 
+
+
 ## Known Gaps / Notes From Code Audit
 
 - `requirements.txt` is missing `requests` (required by `sdk/ml_monitor.py`).
@@ -166,6 +184,8 @@ Derived fields:
 - `database/schema.sql` does not match the runtime schema used by `database/db.py` and appears to be a legacy file.
 - `reports/report_generator.py` calls `fetch_metrics()` without required `project_id` and appears unused by the Flask app.
 
+
+
 ## Quick Smoke Test
 
 1. Start server: `python app.py`
@@ -173,3 +193,5 @@ Derived fields:
 3. Open `http://127.0.0.1:5000/dashboard`
 4. Verify charts and summary populate.
 5. Download report from `/api/report/download?project_id=1`
+
+Auth : DD
